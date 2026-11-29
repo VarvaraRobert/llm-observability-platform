@@ -54,6 +54,56 @@
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1795956006103
       }
+    ],
+    "4.2 Implement guarded schema creation on startup": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795956942642
+      },
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957145759
+      }
+    ],
+    "6.1 Implement Pydantic ingest models and field validation": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795956942857
+      },
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957146025
+      }
+    ],
+    "6. Implement ingestion request DTOs and validation": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957146385
+      }
+    ],
+    "5.1 Implement `backend/auth.py` key hashing and project resolution": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957154124
+      },
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957307336
+      }
+    ],
+    "5. Implement authentication and project scoping": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957307463
+      }
     ]
   }
 }

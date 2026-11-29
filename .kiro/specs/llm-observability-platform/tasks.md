@@ -52,7 +52,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - Define `Project`, `Trace`, and `Span` ORM models matching the design tables, including the composite `(trace_id, span_id)` primary key on spans, `NUMERIC(20,10)` cost, `price_unknown` boolean, JSONB input/output/metadata, CHECK constraints for `span_type`/`status`/`end_time >= start_time`, and the documented indexes.
     - Implement the database engine/session factory configured from environment.
     - _Requirements: 6.1, 6.6, 1.9, 3.4, 3.6, 3.10, 4.1, 4.3_
-  - [ ] 4.2 Implement guarded schema creation on startup
+  - [x] 4.2 Implement guarded schema creation on startup
     - Run `Base.metadata.create_all()` in a guarded startup step; on failure report the error, leave no partial schema, and keep `/healthz` not-ready.
     - Add `GET /healthz` returning ready only after schema creation succeeds.
     - _Requirements: 11.4, 11.5_
@@ -65,8 +65,8 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - Mandatory (not optional): every DB-touching test requires it.
     - _Requirements: 11.4, 12.1_
 
-- [ ] 5. Implement authentication and project scoping
-  - [ ] 5.1 Implement `backend/auth.py` key hashing and project resolution
+- [x] 5. Implement authentication and project scoping
+  - [x] 5.1 Implement `backend/auth.py` key hashing and project resolution
     - Implement SHA-256 hashing over the raw key (with the `lop_` prefix convention) and a `require_project` FastAPI dependency that extracts `X-API-Key`, resolves the project by `api_key_hash`, and raises the correct `HTTPException`.
     - Missing key → 401 `missing_credentials`; no matching project → 401 `invalid_credentials` (non-disclosing).
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
@@ -77,8 +77,8 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Property 14: Missing or invalid credentials are rejected without data**
     - **Validates: Requirements 3.3, 5.2, 6.3, 6.5**
 
-- [ ] 6. Implement ingestion request DTOs and validation
-  - [ ] 6.1 Implement Pydantic ingest models and field validation
+- [x] 6. Implement ingestion request DTOs and validation
+  - [x] 6.1 Implement Pydantic ingest models and field validation
     - Implement `IngestRequest`/`IngestSpan` enforcing SDK-generated `trace_id`/`span_id`, non-empty `name`, enum `span_type`, `status`, required `start_time`/`end_time` with `end_time >= start_time`, and the shared error envelope (`validation_error` with `span_index` + `field`).
     - Implement per-field size checks for `input`/`output` against the configurable max payload (default 65536 bytes), and span-count bounds (1..1000).
     - _Requirements: 3.1, 3.4, 3.5, 3.9, 3.11_
@@ -294,16 +294,21 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
 ```json
 {
   "waves": [
-    { "id": 0, "tasks": ["1.1"] },
-    { "id": 1, "tasks": ["2.1", "3.1", "4.1", "9.1", "10.1", "16.1", "17.1"] },
-    { "id": 2, "tasks": ["2.2", "2.3", "2.4", "3.2", "4.2", "4.4", "5.1", "6.1", "9.2", "9.3", "9.4", "10.2", "16.2", "16.3", "16.4", "16.5", "17.2"] },
-    { "id": 3, "tasks": ["4.3", "5.2", "5.3", "6.2", "6.3", "7.1", "10.3", "10.4", "10.5", "11.1", "18.1", "19.1"] },
-    { "id": 4, "tasks": ["7.2", "7.3", "7.4", "7.5", "7.6", "11.2", "18.2", "19.2"] },
-    { "id": 5, "tasks": ["12.1"] },
-    { "id": 6, "tasks": ["13.1", "13.3", "14.1"] },
-    { "id": 7, "tasks": ["13.2", "13.4", "13.5", "13.6", "13.7", "13.8", "13.9", "14.2", "21.1", "23.1"] },
-    { "id": 8, "tasks": ["21.2", "22.1"] },
-    { "id": 9, "tasks": ["22.2"] }
+    { "id": 0, "tasks": ["1"] },
+    { "id": 1, "tasks": ["2.1", "3.1", "4.1"] },
+    { "id": 2, "tasks": ["2.2", "2.3", "2.4", "3.2", "4.2", "4.4", "5.1", "6.1"] },
+    { "id": 3, "tasks": ["4.3", "5.2", "5.3", "6.2", "6.3", "7.1"] },
+    { "id": 4, "tasks": ["7.2", "7.3", "7.4", "7.5", "7.6"] },
+    { "id": 5, "tasks": ["9.1", "10.1"] },
+    { "id": 6, "tasks": ["9.2", "9.3", "9.4", "10.2", "10.3"] },
+    { "id": 7, "tasks": ["10.4", "10.5", "11.1"] },
+    { "id": 8, "tasks": ["11.2", "12.1"] },
+    { "id": 9, "tasks": ["13.1", "13.3", "14.1", "16.1", "17.1"] },
+    { "id": 10, "tasks": ["13.2", "14.2", "16.2", "16.3", "16.4", "16.5", "17.2"] },
+    { "id": 11, "tasks": ["13.4", "13.5", "13.6", "13.7", "13.8", "13.9", "18.1", "19.1"] },
+    { "id": 12, "tasks": ["18.2", "19.2", "21.1"] },
+    { "id": 13, "tasks": ["21.2", "22.1", "23.1"] },
+    { "id": 14, "tasks": ["22.2"] }
   ]
 }
 ```
