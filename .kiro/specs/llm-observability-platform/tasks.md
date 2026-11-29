@@ -47,7 +47,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Property 11: Trace status and latency derivation**
     - **Validates: Requirements 5.12**
 
-- [ ] 4. Define SQLAlchemy data models, schema creation, and the test fixture
+- [x] 4. Define SQLAlchemy data models, schema creation, and the test fixture
   - [x] 4.1 Implement `backend/models.py` and database session setup (manual - implemented by the maintainer, not by an agent)
     - Define `Project`, `Trace`, and `Span` ORM models matching the design tables, including the composite `(trace_id, span_id)` primary key on spans, `NUMERIC(20,10)` cost, `price_unknown` boolean, JSONB input/output/metadata, CHECK constraints for `span_type`/`status`/`end_time >= start_time`, and the documented indexes.
     - Implement the database engine/session factory configured from environment.
@@ -59,7 +59,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
   - [ ]* 4.3 Write unit tests for models and schema-creation guard
     - Verify constraints are enforced and that a failed schema-creation step leaves `/healthz` not-ready with no partial schema.
     - _Requirements: 11.4, 11.5_
-  - [ ] 4.4 Implement disposable PostgreSQL test fixture
+  - [x] 4.4 Implement disposable PostgreSQL test fixture
     - Provision a disposable PostgreSQL (testcontainers or a dedicated Compose test service) with per-test isolation via transactional rollback or a fresh schema per test, exposed as a shared pytest fixture.
     - All property/example tests that touch the database depend on this fixture: 7.2, 7.3, 7.4, 7.5, the new end-to-end integration test (12.1), and the query-API DB tests 13.4–13.9.
     - Mandatory (not optional): every DB-touching test requires it.
@@ -89,8 +89,8 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Property 10: Malformed or oversize requests are rejected without persistence**
     - **Validates: Requirements 3.1, 3.9, 3.11**
 
-- [ ] 7. Implement the ingestion endpoint with atomic, idempotent persistence
-  - [ ] 7.1 Implement `POST /v1/ingest`
+- [x] 7. Implement the ingestion endpoint with atomic, idempotent persistence
+  - [x] 7.1 Implement `POST /v1/ingest`
     - Wire the processing order: auth → parse/shape → per-field size → field validation → cost computation → atomic upsert-on-conflict-do-nothing keyed by `(trace_id, span_id)` → 2xx response with `spans_received`/`spans_persisted`/`spans_ignored_duplicate`.
     - Persist the trace row and spans in a single transaction preserving each `parent_span_id`; compute and store span cost/`price_unknown` at ingest.
     - When spans of one trace arrive across several ingest batches, maintain the trace row's derived `start_time`/`end_time` with a LEAST/GREATEST upsert: `start_time = LEAST(existing start_time, incoming min start_time)` and `end_time = GREATEST(existing end_time, incoming max end_time)`. Trace status stays correct across batches because it is derived from the persisted spans (or maintained monotonically so that any `error` span makes the trace status `error`, irrespective of batch arrival order).
@@ -104,20 +104,20 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
   - [ ]* 7.4 Write property test for cost immutability across price-table updates (Hypothesis, test DB)
     - **Property 6: Stored cost is immutable across price-table updates**
     - **Validates: Requirements 4.6**
-  - [ ] 7.5 Write example/unit tests for ingestion valid/invalid/idempotent paths
+  - [x] 7.5 Write example/unit tests for ingestion valid/invalid/idempotent paths
     - Valid payload persists the trace; missing-required-field and malformed-body payloads are rejected naming the failed field with nothing persisted; re-ingesting an existing span id creates no second copy and returns 2xx.
     - Mandatory: part of the Requirement 12 verification gate.
     - _Requirements: 12.1, 12.2, 12.6_
-  - [ ] 7.6 Write a multi-batch trace ingestion test
+  - [x] 7.6 Write a multi-batch trace ingestion test
     - Ingest a single trace in two separate batches, including an out-of-order batch where later spans arrive first; assert the final trace `start_time`/`end_time` are the LEAST/GREATEST across batches, that trace status is correct (error if any span errored regardless of batch order), and that span-tree reconstruction over the persisted spans is correct.
     - Mandatory: validates multi-batch trace-row maintenance.
     - _Requirements: 3.6, 3.10, 5.12_
 
-- [ ] 8. Checkpoint - foundational backend services
+- [x] 8. Checkpoint - foundational backend services
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 9. Implement the SDK context and span recording
-  - [ ] 9.1 Implement `contextvars` context and `SpanRecorder` (manual - implemented by the maintainer, not by an agent)
+  - [~] 9.1 Implement `contextvars` context and `SpanRecorder` (manual - implemented by the maintainer, not by an agent)
     - Implement `active_trace`/`active_span` context vars, span-id/trace-id generation (UUIDv4 strings), parent attribution (root when no active trace, else `parent_span_id` = active span id), restoration of the previous active span on exit, and `SpanData` capture of name/type/input/output/start/end/status; on exception set status `error`, capture the error, record end time, and re-raise.
     - Capture LLM `model`/`prompt_tokens`/`completion_tokens` when reported, else leave absent without failing.
     - _Requirements: 1.1, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10_
@@ -132,10 +132,10 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Validates: Requirements 1.6**
 
 - [ ] 10. Implement the SDK bounded queue and background sender
-  - [ ] 10.1 Implement `BoundedQueue` (drop-oldest) (manual - implemented by the maintainer, not by an agent)
+  - [~] 10.1 Implement `BoundedQueue` (drop-oldest) (manual - implemented by the maintainer, not by an agent)
     - Back the queue with a lock-guarded `deque(maxlen=queue_capacity)`; non-blocking enqueue that evicts the oldest item when full.
     - _Requirements: 2.1, 2.4_
-  - [ ] 10.2 Implement `BackgroundSender` with batching, retry, and suppression (manual - implemented by the maintainer, not by an agent)
+  - [~] 10.2 Implement `BackgroundSender` with batching, retry, and suppression (manual - implemented by the maintainer, not by an agent)
     - Daemon thread that flushes when queued spans reach `batch_size` or `flush_interval` elapses; group spans by `trace_id`; POST to the ingestion endpoint with the API key; retry up to `max_retries` then discard; retain data when backend unreachable; suppress all transmit-path exceptions from the host.
     - _Requirements: 2.2, 2.3, 2.5, 2.6, 2.7_
   - [ ]* 10.3 Write property test for drop-oldest overflow (Hypothesis)
@@ -149,7 +149,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Validates: Requirements 2.7**
 
 - [ ] 11. Implement the SDK public API and shutdown flush
-  - [ ] 11.1 Implement `init`, `observe`, `wrap_llm`, `flush`, and atexit hook (manual - implemented by the maintainer, not by an agent)
+  - [~] 11.1 Implement `init`, `observe`, `wrap_llm`, `flush`, and atexit hook (manual - implemented by the maintainer, not by an agent)
     - Wire `init` to configure the global client and start the sender; implement `observe` (sync + async) and `wrap_llm` on top of the context/recorder; implement `flush` as a best-effort synchronous drain that never raises; register an `atexit` hook that flushes within `shutdown_timeout` and allows exit regardless of completion.
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 2.1, 2.8_
   - [ ]* 11.2 Write SDK example/unit tests
@@ -157,21 +157,21 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - _Requirements: 2.1, 2.2, 2.3, 2.8_
 
 - [ ] 12. Checkpoint - SDK → ingestion → database works end to end
-  - [ ] 12.1 Write the end-to-end SDK-to-database integration test
+  - [~] 12.1 Write the end-to-end SDK-to-database integration test
     - Run the real SDK against the running backend and the disposable PostgreSQL fixture (4.4): record a trace via the SDK, flush, then assert the trace and its spans are persisted and retrievable with correct parent references and derived fields.
     - Mandatory: proves the ingestion vertical slice end to end.
     - _Requirements: 1.1, 2.2, 3.6, 3.8_
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 13. Implement the query API: cursor, listing, filtering, and detail
-  - [ ] 13.1 Implement keyset cursor encode/decode
+  - [~] 13.1 Implement keyset cursor encode/decode
     - Implement opaque base64url cursor over `{ start_time, trace_id }`; malformed cursor → 400 `invalid_cursor`.
     - _Requirements: 5.1, 5.11_
-  - [ ] 13.2 Implement `GET /v1/traces` listing with filters and pagination
+  - [~] 13.2 Implement `GET /v1/traces` listing with filters and pagination
     - Project-scoped list ordered by `start_time DESC`, `trace_id DESC`, page size default 50 / max 100, with `next_cursor` when more rows remain; include derived status, cost, latency, start/end time, span count per row.
     - Apply `status` filter (invalid value → 400 `invalid_filter`), inclusive `from`/`to` time-range filter (invalid/`from > to` → 400), and combined filters conjunctively.
     - _Requirements: 5.1, 5.3, 5.4, 5.5, 5.6, 5.7, 5.11, 5.12_
-  - [ ] 13.3 Implement `GET /v1/traces/{trace_id}` detail
+  - [~] 13.3 Implement `GET /v1/traces/{trace_id}` detail
     - Return the trace with its spans as a flat list including every field in Req 5.8 plus per-span `latency_ms`, `cost`, and `price_unknown`; unknown or cross-project trace → 404 (indistinguishable).
     - _Requirements: 5.8, 5.9, 5.10, 6.7_
   - [ ]* 13.4 Write property test for ordered, partitioning pagination (Hypothesis, test DB)
@@ -194,18 +194,18 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Validates: Requirements 5.9, 5.10, 6.7**
 
 - [ ] 14. Implement the Admin CLI
-  - [ ] 14.1 Implement `backend/admin.py` commands
+  - [~] 14.1 Implement `backend/admin.py` commands
     - Implement `project create --id` (unique id, generate raw key via `secrets.token_urlsafe`, store only SHA-256 hash, print raw key once; duplicate id → error with no duplicate), `project list` (no secrets), and `project rotate-key --id` (new key printed once, old hash invalidated). Never log the raw key.
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
   - [ ]* 14.2 Write unit tests for the Admin CLI
     - Create prints the raw key once and stores only the hash; duplicate-id create fails with no duplicate; rotate-key issues a new key and invalidates the old hash.
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-- [ ] 15. Checkpoint - backend API and provisioning
+- [~] 15. Checkpoint - backend API and provisioning
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 16. Implement the dashboard span-tree reconstruction
-  - [ ] 16.1 Implement the pure `buildSpanTree(spans)` function
+  - [~] 16.1 Implement the pure `buildSpanTree(spans)` function
     - Implement the precise reconstruction algorithm: index by `span_id`; treat absent/self-referencing/dangling parents as roots; break cycles by promoting the first span whose parent is already an ancestor; order children (and roots) by ascending `start_time`, ties by ascending `span_id`; include every span exactly once.
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 9.1_
   - [ ]* 16.2 Write property test for forest well-formedness (fast-check)
@@ -217,13 +217,13 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
   - [ ]* 16.4 Write property test for deterministic sibling ordering (fast-check)
     - **Property 3: Deterministic sibling ordering**
     - **Validates: Requirements 10.7**
-  - [ ] 16.5 Write example/unit tests for span-tree reconstruction
+  - [~] 16.5 Write example/unit tests for span-tree reconstruction
     - Single-span trace, multi-level nested trace, and a span referencing a missing parent reconstruct to the expected structure and ordering.
     - Mandatory: part of the Requirement 12 verification gate.
     - _Requirements: 12.5_
 
 - [ ] 17. Implement the dashboard API client and key-entry gate
-  - [ ] 17.1 Implement the typed Query API client and API-key gate
+  - [~] 17.1 Implement the typed Query API client and API-key gate
     - Implement a typed client for `GET /v1/traces` and `GET /v1/traces/{id}` sending the key in the `X-API-Key` header; implement the API-key entry screen that blocks any trace call until a key is entered and scopes all reads to the resolved project.
     - _Requirements: 8.2, 8.3_
   - [ ]* 17.2 Write component tests for the API-key gate
@@ -231,7 +231,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - _Requirements: 8.2, 8.3_
 
 - [ ] 18. Implement the dashboard trace list
-  - [ ] 18.1 Implement the Trace List view with filters and pagination
+  - [~] 18.1 Implement the Trace List view with filters and pagination
     - Render rows with trace id, start time, status, cost, and latency ordered most-recent-first; wire status and time-range filters (individually and combined) to query params; render the empty state with no rows when nothing matches; show a load error that retains the entered key and filter selections; implement load-more via the continuation token; open the Trace Detail view on row selection.
     - _Requirements: 8.1, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10_
   - [ ]* 18.2 Write component tests for the Trace List
@@ -239,18 +239,18 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - _Requirements: 8.1, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10_
 
 - [ ] 19. Implement the dashboard trace detail and span-tree view
-  - [ ] 19.1 Implement the Trace Detail view
+  - [~] 19.1 Implement the Trace Detail view
     - Reconstruct the span tree via `buildSpanTree` and render children beneath parents; show per-span name, type, status, latency, and cost; show trace cost and latency; hide the span detail panel while no span is selected; on selection show input, output, model, prompt/completion token counts, error, and metadata, indicating absent fields; display the span error for error spans; display "unknown price" when `price_unknown` is set; show a load error without rendering a tree when the trace fails to load.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9_
   - [ ]* 19.2 Write component tests for the Trace Detail view
     - Span-tree nesting, per-span fields, trace cost/latency, no-selection hides the panel, selected-span details with absent-field indicators, error display, "unknown price" rendering, and load-error without a tree.
     - _Requirements: 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9_
 
-- [ ] 20. Checkpoint - dashboard complete
+- [~] 20. Checkpoint - dashboard complete
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 21. Wire local deployment with Docker Compose
-  - [ ] 21.1 Author Dockerfiles and `docker-compose.yml`
+  - [~] 21.1 Author Dockerfiles and `docker-compose.yml`
     - Add a backend Dockerfile, a dashboard Dockerfile, and a Compose file defining Backend, Database (PostgreSQL), and Dashboard services with health checks and readiness reporting within 120 seconds; configure the backend to create schema on first startup against an empty database before serving; wire the SDK endpoint and dashboard-to-query-API connectivity.
     - Record an ADR under `docs/adr/` for the Compose topology/readiness decision.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.6, 12.8_
@@ -259,7 +259,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - _Requirements: 11.2, 11.3, 11.5, 11.6_
 
 - [ ] 22. Set up GitHub Actions CI
-  - [ ] 22.1 Author the CI workflow YAML
+  - [~] 22.1 Author the CI workflow YAML
     - Add a GitHub Actions workflow that runs on every push and pull request, spinning up a PostgreSQL service for DB-touching tests; run `pytest` + Hypothesis for the backend and SDK, and `vitest` + fast-check for the dashboard; fail the build on any test failure.
     - Supports the Requirement 12 verification gate (12.7); no requirement maps directly.
     - _Requirements: 12.7_
@@ -268,13 +268,13 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - _Requirements: 12.7_
 
 - [ ] 23. Build demo application and README
-  - [ ] 23.1 Implement the SDK demo script and project README
+  - [~] 23.1 Implement the SDK demo script and project README
     - Write a small script using the SDK that produces realistic traces, including nested agent → tool → llm spans and an error case, against the running backend.
     - Write a README with an architecture diagram, a quickstart, and screenshots.
     - Illustrative only; exercises the SDK span-recording and transport surface.
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 2.1, 2.2, 2.8_
 
-- [ ] 24. Final checkpoint - full verification gate
+- [~] 24. Final checkpoint - full verification gate
   - Ensure all tests pass, ask the user if questions arise. A build is complete only when the mandatory Requirement 12 tests pass: cost in-table and missing-model (2.4), ingestion valid/invalid and idempotency (7.5), span-tree reconstruction cases (16.5), and the SDK-to-database end-to-end integration test (12.1).
   - _Requirements: 12.7_
 
@@ -296,19 +296,19 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
   "waves": [
     { "id": 0, "tasks": ["1"] },
     { "id": 1, "tasks": ["2.1", "3.1", "4.1"] },
-    { "id": 2, "tasks": ["2.2", "2.3", "2.4", "3.2", "4.2", "4.4", "5.1", "6.1"] },
-    { "id": 3, "tasks": ["4.3", "5.2", "5.3", "6.2", "6.3", "7.1"] },
-    { "id": 4, "tasks": ["7.2", "7.3", "7.4", "7.5", "7.6"] },
+    { "id": 2, "tasks": ["2.4", "4.2", "4.4", "5.1", "6.1"] },
+    { "id": 3, "tasks": ["7.1"] },
+    { "id": 4, "tasks": ["7.5", "7.6"] },
     { "id": 5, "tasks": ["9.1", "10.1"] },
-    { "id": 6, "tasks": ["9.2", "9.3", "9.4", "10.2", "10.3"] },
-    { "id": 7, "tasks": ["10.4", "10.5", "11.1"] },
-    { "id": 8, "tasks": ["11.2", "12.1"] },
+    { "id": 6, "tasks": ["10.2"] },
+    { "id": 7, "tasks": ["11.1"] },
+    { "id": 8, "tasks": ["12.1"] },
     { "id": 9, "tasks": ["13.1", "13.3", "14.1", "16.1", "17.1"] },
-    { "id": 10, "tasks": ["13.2", "14.2", "16.2", "16.3", "16.4", "16.5", "17.2"] },
-    { "id": 11, "tasks": ["13.4", "13.5", "13.6", "13.7", "13.8", "13.9", "18.1", "19.1"] },
-    { "id": 12, "tasks": ["18.2", "19.2", "21.1"] },
-    { "id": 13, "tasks": ["21.2", "22.1", "23.1"] },
-    { "id": 14, "tasks": ["22.2"] }
+    { "id": 10, "tasks": ["13.2", "16.5"] },
+    { "id": 11, "tasks": ["18.1", "19.1"] },
+    { "id": 12, "tasks": ["21.1"] },
+    { "id": 13, "tasks": ["22.1", "23.1"] },
+    { "id": 14, "tasks": ["2.2", "2.3", "3.2", "4.3", "5.2", "5.3", "6.2", "6.3", "7.2", "7.3", "7.4", "9.2", "9.3", "9.4", "10.3", "10.4", "10.5", "11.2", "13.4", "13.5", "13.6", "13.7", "13.8", "13.9", "14.2", "16.2", "16.3", "16.4", "17.2", "18.2", "19.2", "21.2", "22.2"] }
   ]
 }
 ```

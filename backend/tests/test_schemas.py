@@ -213,6 +213,18 @@ def test_missing_required_span_field(field):
     assert err.field == field
 
 
+@pytest.mark.parametrize("field", ["prompt_tokens", "completion_tokens"])
+def test_token_count_bounded_by_postgres_integer_range(field):
+    # The columns are PostgreSQL INTEGER (max 2**31 - 1).
+    accepted = validate_ingest_payload(make_payload(make_span(**{field: 2**31 - 1})))
+    assert getattr(accepted.spans[0], field) == 2**31 - 1
+
+    err = expect_error(make_payload(make_span(**{field: 2**31})))
+    assert (err.status_code, err.code) == (422, "validation_error")
+    assert err.span_index == 0
+    assert err.field == field
+
+
 def test_first_failing_field_is_reported():
     spans = [make_span(span_id="a", name=""), make_span(span_id="b", status="nope")]
     err = expect_error(make_payload(*spans))

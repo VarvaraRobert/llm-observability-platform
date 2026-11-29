@@ -33,9 +33,12 @@ MIN_SPANS = 1
 MAX_SPANS = 1000
 
 SIZE_CHECKED_FIELDS = ("input", "output")
+# Token counts are stored in PostgreSQL INTEGER columns; larger values would
+# pass validation and then fail at insert time.
+MAX_TOKEN_COUNT = 2**31 - 1
 
 NonEmptyStr = Annotated[str, Field(min_length=1)]
-TokenCount = Annotated[int, Field(ge=0, strict=True)]
+TokenCount = Annotated[int, Field(ge=0, le=MAX_TOKEN_COUNT, strict=True)]
 
 
 class IngestSpan(BaseModel):

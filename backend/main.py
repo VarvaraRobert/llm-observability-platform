@@ -28,6 +28,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 from backend.db import get_engine
 from backend.errors import register_error_handlers
+from backend.ingest import router as ingest_router
 from backend.models import Base
 
 logger = logging.getLogger(__name__)
@@ -121,6 +122,7 @@ def create_app(schema_initializer: SchemaInitializer | None = None) -> FastAPI:
     app.state.readiness = readiness
     app.add_middleware(ReadinessGate, readiness=readiness)
     register_error_handlers(app)
+    app.include_router(ingest_router)
 
     @app.get(HEALTHZ_PATH)
     def healthz() -> JSONResponse:
