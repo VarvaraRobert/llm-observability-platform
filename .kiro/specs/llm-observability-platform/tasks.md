@@ -22,7 +22,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
   - _Requirements: 12.8_
 
 - [ ] 2. Implement the backend cost service
-  - [ ] 2.1 Implement `backend/cost.py` with decimal arithmetic (manual - implemented by the maintainer, not by an agent)
+  - [x] 2.1 Implement `backend/cost.py` with decimal arithmetic (manual - implemented by the maintainer, not by an agent)
     - Implement `ModelPrice`, `PriceTable` (with `get`), `CostResult`, and `compute_span_cost` using `decimal.Decimal` exactly as specified in the design.
     - Implement price-table loading from JSON/env configuration.
     - Return cost 0 / `price_unknown=False` when model or a token count is absent; cost 0 / `price_unknown=True` when model is present but not in the table; otherwise `prompt*prompt_price + completion*completion_price`.

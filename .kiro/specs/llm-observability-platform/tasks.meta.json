@@ -12,6 +12,13 @@
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1793731837680
       }
+    ],
+    "2.1 Implement `backend/cost.py` with decimal arithmetic (manual - implemented by the maintainer, not by an agent)": [
+      {
+        "executionId": "f1322232-c39b-4958-bdee-566d2a3cedeb",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795950561552
+      }
     ]
   }
 }
