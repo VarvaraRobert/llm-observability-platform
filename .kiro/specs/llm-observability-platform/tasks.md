@@ -21,7 +21,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
   - Create `docs/adr/` with a single ADR template file (`0000-template.md`) containing the sections Context / Decision / Consequences / Alternatives considered. Create the seven ADRs (`0001-sdk-generated-ids.md` through `0007-atomic-idempotent-ingest.md`) as **"Status: Draft" STUB files** — each with only its title, status, and placeholder sections — to be rewritten in the maintainer's own words. Each stub is finalized (expanded into real Context / Decision / Consequences / Alternatives) in the same change set as the decision it describes.
   - _Requirements: 12.8_
 
-- [ ] 2. Implement the backend cost service
+- [x] 2. Implement the backend cost service
   - [x] 2.1 Implement `backend/cost.py` with decimal arithmetic (manual - implemented by the maintainer, not by an agent)
     - Implement `ModelPrice`, `PriceTable` (with `get`), `CostResult`, and `compute_span_cost` using `decimal.Decimal` exactly as specified in the design.
     - Implement price-table loading from JSON/env configuration.
@@ -34,7 +34,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
   - [ ]* 2.3 Write property test for trace cost summation (Hypothesis)
     - **Property 5: Trace cost is the sum of span costs**
     - **Validates: Requirements 4.5**
-  - [ ] 2.4 Write example/unit tests for cost computation
+  - [x] 2.4 Write example/unit tests for cost computation
     - In-table model with a known input/output token split produces the expected cost within 0.0001 currency units; a model absent from the table stores cost zero and sets the unknown-price flag.
     - Mandatory: part of the Requirement 12 verification gate.
     - _Requirements: 12.3, 12.4_

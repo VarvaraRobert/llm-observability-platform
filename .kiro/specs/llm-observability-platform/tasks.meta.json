@@ -19,6 +19,20 @@
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1795950561552
       }
+    ],
+    "2.4 Write example/unit tests for cost computation": [
+      {
+        "executionId": "c08e3f97-502b-4c19-82e1-9765a7792b09",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795951057320
+      }
+    ],
+    "2. Implement the backend cost service": [
+      {
+        "executionId": "c08e3f97-502b-4c19-82e1-9765a7792b09",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795951057460
+      }
     ]
   }
 }
