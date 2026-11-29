@@ -48,7 +48,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Validates: Requirements 5.12**
 
 - [ ] 4. Define SQLAlchemy data models, schema creation, and the test fixture
-  - [ ] 4.1 Implement `backend/models.py` and database session setup (manual - implemented by the maintainer, not by an agent)
+  - [x] 4.1 Implement `backend/models.py` and database session setup (manual - implemented by the maintainer, not by an agent)
     - Define `Project`, `Trace`, and `Span` ORM models matching the design tables, including the composite `(trace_id, span_id)` primary key on spans, `NUMERIC(20,10)` cost, `price_unknown` boolean, JSONB input/output/metadata, CHECK constraints for `span_type`/`status`/`end_time >= start_time`, and the documented indexes.
     - Implement the database engine/session factory configured from environment.
     - _Requirements: 6.1, 6.6, 1.9, 3.4, 3.6, 3.10, 4.1, 4.3_
