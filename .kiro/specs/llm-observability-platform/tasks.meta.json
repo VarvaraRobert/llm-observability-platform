@@ -54,6 +54,290 @@
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1795956006103
       }
+    ],
+    "4.2 Implement guarded schema creation on startup": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795956942642
+      },
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957145759
+      }
+    ],
+    "6.1 Implement Pydantic ingest models and field validation": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795956942857
+      },
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957146025
+      }
+    ],
+    "6. Implement ingestion request DTOs and validation": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957146385
+      }
+    ],
+    "5.1 Implement `backend/auth.py` key hashing and project resolution": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957154124
+      },
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957307336
+      }
+    ],
+    "5. Implement authentication and project scoping": [
+      {
+        "executionId": "cce8a907-2801-4ff5-be7e-dd3c31d36427",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957307463
+      }
+    ],
+    "4.4 Implement disposable PostgreSQL test fixture": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795957890238
+      },
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958202656
+      }
+    ],
+    "4. Define SQLAlchemy data models, schema creation, and the test fixture": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958202835
+      }
+    ],
+    "7.1 Implement `POST /v1/ingest`": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958225465
+      },
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958300380
+      },
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958661791
+      }
+    ],
+    "7.5 Write example/unit tests for ingestion valid/invalid/idempotent paths": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958225578
+      },
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958686106
+      },
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795959191765
+      }
+    ],
+    "7.6 Write a multi-batch trace ingestion test": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958225734
+      },
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958686221
+      },
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795959192274
+      }
+    ],
+    "8. Checkpoint - foundational backend services": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958225858
+      },
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795959198124
+      },
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795959354350
+      }
+    ],
+    "9.1 Implement `contextvars` context and `SpanRecorder` (manual - implemented by the maintainer, not by an agent)": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958225981
+      }
+    ],
+    "10.1 Implement `BoundedQueue` (drop-oldest) (manual - implemented by the maintainer, not by an agent)": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226059
+      }
+    ],
+    "10.2 Implement `BackgroundSender` with batching, retry, and suppression (manual - implemented by the maintainer, not by an agent)": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226139
+      }
+    ],
+    "11.1 Implement `init`, `observe`, `wrap_llm`, `flush`, and atexit hook (manual - implemented by the maintainer, not by an agent)": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226226
+      }
+    ],
+    "12.1 Write the end-to-end SDK-to-database integration test": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226306
+      }
+    ],
+    "13.1 Implement keyset cursor encode/decode": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226463
+      }
+    ],
+    "13.2 Implement `GET /v1/traces` listing with filters and pagination": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226537
+      }
+    ],
+    "13.3 Implement `GET /v1/traces/{trace_id}` detail": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226612
+      }
+    ],
+    "14.1 Implement `backend/admin.py` commands": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226730
+      }
+    ],
+    "15. Checkpoint - backend API and provisioning": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226857
+      }
+    ],
+    "16.1 Implement the pure `buildSpanTree(spans)` function": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958226939
+      }
+    ],
+    "16.5 Write example/unit tests for span-tree reconstruction": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958227038
+      }
+    ],
+    "17.1 Implement the typed Query API client and API-key gate": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958227126
+      }
+    ],
+    "18.1 Implement the Trace List view with filters and pagination": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958227209
+      }
+    ],
+    "19.1 Implement the Trace Detail view": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958227306
+      }
+    ],
+    "20. Checkpoint - dashboard complete": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958227415
+      }
+    ],
+    "21.1 Author Dockerfiles and `docker-compose.yml`": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958227584
+      }
+    ],
+    "22.1 Author the CI workflow YAML": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958227684
+      }
+    ],
+    "23.1 Implement the SDK demo script and project README": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958227782
+      }
+    ],
+    "24. Final checkpoint - full verification gate": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795958227876
+      }
+    ],
+    "7. Implement the ingestion endpoint with atomic, idempotent persistence": [
+      {
+        "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1795959192375
+      }
     ]
   }
 }

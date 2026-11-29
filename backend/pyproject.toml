@@ -41,3 +41,6 @@ python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-ra"
+markers = [
+    "db: needs the disposable PostgreSQL test database (applied automatically to tests that request a DB fixture; see tests/conftest.py)",
+]
