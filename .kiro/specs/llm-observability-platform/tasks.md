@@ -39,8 +39,8 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - Mandatory: part of the Requirement 12 verification gate.
     - _Requirements: 12.3, 12.4_
 
-- [ ] 3. Implement trace status and latency derivation
-  - [ ] 3.1 Implement `backend/derivation.py` (manual - implemented by the maintainer, not by an agent)
+- [x] 3. Implement trace status and latency derivation
+  - [x] 3.1 Implement `backend/derivation.py` (manual - implemented by the maintainer, not by an agent)
     - Implement a pure function computing trace status (`error` if any span has status `error`, else `success`) and trace latency (max `end_time` minus min `start_time`) from a span collection.
     - _Requirements: 5.12_
   - [ ]* 3.2 Write property test for status/latency derivation (Hypothesis)
