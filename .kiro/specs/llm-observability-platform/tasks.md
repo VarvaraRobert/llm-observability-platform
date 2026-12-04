@@ -116,8 +116,8 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
 - [x] 8. Checkpoint - foundational backend services
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 9. Implement the SDK context and span recording
-  - [~] 9.1 Implement `contextvars` context and `SpanRecorder` (manual - implemented by the maintainer, not by an agent)
+- [x] 9. Implement the SDK context and span recording
+  - [x] 9.1 Implement `contextvars` context and `SpanRecorder` (manual - implemented by the maintainer, not by an agent)
     - Implement `active_trace`/`active_span` context vars, span-id/trace-id generation (UUIDv4 strings), parent attribution (root when no active trace, else `parent_span_id` = active span id), restoration of the previous active span on exit, and `SpanData` capture of name/type/input/output/start/end/status; on exception set status `error`, capture the error, record end time, and re-raise.
     - Capture LLM `model`/`prompt_tokens`/`completion_tokens` when reported, else leave absent without failing.
     - _Requirements: 1.1, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10_
@@ -132,7 +132,7 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Validates: Requirements 1.6**
 
 - [ ] 10. Implement the SDK bounded queue and background sender
-  - [~] 10.1 Implement `BoundedQueue` (drop-oldest) (manual - implemented by the maintainer, not by an agent)
+  - [x] 10.1 Implement `BoundedQueue` (drop-oldest) (manual - implemented by the maintainer, not by an agent)
     - Back the queue with a lock-guarded `deque(maxlen=queue_capacity)`; non-blocking enqueue that evicts the oldest item when full.
     - _Requirements: 2.1, 2.4_
   - [~] 10.2 Implement `BackgroundSender` with batching, retry, and suppression (manual - implemented by the maintainer, not by an agent)
