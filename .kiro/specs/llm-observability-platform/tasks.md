@@ -131,11 +131,11 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Property 22: Errors are recorded and re-raised**
     - **Validates: Requirements 1.6**
 
-- [ ] 10. Implement the SDK bounded queue and background sender
+- [x] 10. Implement the SDK bounded queue and background sender
   - [x] 10.1 Implement `BoundedQueue` (drop-oldest) (manual - implemented by the maintainer, not by an agent)
     - Back the queue with a lock-guarded `deque(maxlen=queue_capacity)`; non-blocking enqueue that evicts the oldest item when full.
     - _Requirements: 2.1, 2.4_
-  - [~] 10.2 Implement `BackgroundSender` with batching, retry, and suppression (manual - implemented by the maintainer, not by an agent)
+  - [x] 10.2 Implement `BackgroundSender` with batching, retry, and suppression (manual - implemented by the maintainer, not by an agent)
     - Daemon thread that flushes when queued spans reach `batch_size` or `flush_interval` elapses; group spans by `trace_id`; POST to the ingestion endpoint with the API key; retry up to `max_retries` then discard; retain data when backend unreachable; suppress all transmit-path exceptions from the host.
     - _Requirements: 2.2, 2.3, 2.5, 2.6, 2.7_
   - [ ]* 10.3 Write property test for drop-oldest overflow (Hypothesis)
