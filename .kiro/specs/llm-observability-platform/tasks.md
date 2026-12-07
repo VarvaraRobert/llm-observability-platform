@@ -131,11 +131,11 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Property 22: Errors are recorded and re-raised**
     - **Validates: Requirements 1.6**
 
-- [ ] 10. Implement the SDK bounded queue and background sender
+- [x] 10. Implement the SDK bounded queue and background sender
   - [x] 10.1 Implement `BoundedQueue` (drop-oldest) (manual - implemented by the maintainer, not by an agent)
     - Back the queue with a lock-guarded `deque(maxlen=queue_capacity)`; non-blocking enqueue that evicts the oldest item when full.
     - _Requirements: 2.1, 2.4_
-  - [~] 10.2 Implement `BackgroundSender` with batching, retry, and suppression (manual - implemented by the maintainer, not by an agent)
+  - [x] 10.2 Implement `BackgroundSender` with batching, retry, and suppression (manual - implemented by the maintainer, not by an agent)
     - Daemon thread that flushes when queued spans reach `batch_size` or `flush_interval` elapses; group spans by `trace_id`; POST to the ingestion endpoint with the API key; retry up to `max_retries` then discard; retain data when backend unreachable; suppress all transmit-path exceptions from the host.
     - _Requirements: 2.2, 2.3, 2.5, 2.6, 2.7_
   - [ ]* 10.3 Write property test for drop-oldest overflow (Hypothesis)
@@ -163,15 +163,15 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - _Requirements: 1.1, 2.2, 3.6, 3.8_
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Implement the query API: cursor, listing, filtering, and detail
-  - [~] 13.1 Implement keyset cursor encode/decode
+- [x] 13. Implement the query API: cursor, listing, filtering, and detail
+  - [x] 13.1 Implement keyset cursor encode/decode
     - Implement opaque base64url cursor over `{ start_time, trace_id }`; malformed cursor → 400 `invalid_cursor`.
     - _Requirements: 5.1, 5.11_
-  - [~] 13.2 Implement `GET /v1/traces` listing with filters and pagination
+  - [x] 13.2 Implement `GET /v1/traces` listing with filters and pagination
     - Project-scoped list ordered by `start_time DESC`, `trace_id DESC`, page size default 50 / max 100, with `next_cursor` when more rows remain; include derived status, cost, latency, start/end time, span count per row.
     - Apply `status` filter (invalid value → 400 `invalid_filter`), inclusive `from`/`to` time-range filter (invalid/`from > to` → 400), and combined filters conjunctively.
     - _Requirements: 5.1, 5.3, 5.4, 5.5, 5.6, 5.7, 5.11, 5.12_
-  - [~] 13.3 Implement `GET /v1/traces/{trace_id}` detail
+  - [x] 13.3 Implement `GET /v1/traces/{trace_id}` detail
     - Return the trace with its spans as a flat list including every field in Req 5.8 plus per-span `latency_ms`, `cost`, and `price_unknown`; unknown or cross-project trace → 404 (indistinguishable).
     - _Requirements: 5.8, 5.9, 5.10, 6.7_
   - [ ]* 13.4 Write property test for ordered, partitioning pagination (Hypothesis, test DB)
@@ -193,8 +193,8 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - **Property 15: Cross-project or unknown trace fetch yields not-found**
     - **Validates: Requirements 5.9, 5.10, 6.7**
 
-- [ ] 14. Implement the Admin CLI
-  - [~] 14.1 Implement `backend/admin.py` commands
+- [x] 14. Implement the Admin CLI
+  - [x] 14.1 Implement `backend/admin.py` commands
     - Implement `project create --id` (unique id, generate raw key via `secrets.token_urlsafe`, store only SHA-256 hash, print raw key once; duplicate id → error with no duplicate), `project list` (no secrets), and `project rotate-key --id` (new key printed once, old hash invalidated). Never log the raw key.
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
   - [ ]* 14.2 Write unit tests for the Admin CLI
@@ -258,8 +258,8 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     - Smoke: services start, schema is created on first startup against an empty database, `/healthz` reports ready. Integration: the SDK reaches the ingestion endpoint and the dashboard reaches the query API while ready; a service failing to become ready within the timeout is reported by name with a reason.
     - _Requirements: 11.2, 11.3, 11.5, 11.6_
 
-- [ ] 22. Set up GitHub Actions CI
-  - [~] 22.1 Author the CI workflow YAML
+- [x] 22. Set up GitHub Actions CI
+  - [x] 22.1 Author the CI workflow YAML
     - Add a GitHub Actions workflow that runs on every push and pull request, spinning up a PostgreSQL service for DB-touching tests; run `pytest` + Hypothesis for the backend and SDK, and `vitest` + fast-check for the dashboard; fail the build on any test failure.
     - Supports the Requirement 12 verification gate (12.7); no requirement maps directly.
     - _Requirements: 12.7_
@@ -299,15 +299,15 @@ The order first lands the ingestion vertical slice: scaffold, then cost and deri
     { "id": 2, "tasks": ["2.4", "4.2", "4.4", "5.1", "6.1"] },
     { "id": 3, "tasks": ["7.1"] },
     { "id": 4, "tasks": ["7.5", "7.6"] },
-    { "id": 5, "tasks": ["9.1", "10.1"] },
-    { "id": 6, "tasks": ["10.2"] },
+    { "id": 5, "tasks": ["9.1", "10.1", "13.1", "13.3", "14.1"] },
+    { "id": 6, "tasks": ["10.2", "13.2", "22.1"] },
     { "id": 7, "tasks": ["11.1"] },
     { "id": 8, "tasks": ["12.1"] },
-    { "id": 9, "tasks": ["13.1", "13.3", "14.1", "16.1", "17.1"] },
-    { "id": 10, "tasks": ["13.2", "16.5"] },
+    { "id": 9, "tasks": ["16.1", "17.1"] },
+    { "id": 10, "tasks": ["16.5"] },
     { "id": 11, "tasks": ["18.1", "19.1"] },
     { "id": 12, "tasks": ["21.1"] },
-    { "id": 13, "tasks": ["22.1", "23.1"] },
+    { "id": 13, "tasks": ["23.1"] },
     { "id": 14, "tasks": ["2.2", "2.3", "3.2", "4.3", "5.2", "5.3", "6.2", "6.3", "7.2", "7.3", "7.4", "9.2", "9.3", "9.4", "10.3", "10.4", "10.5", "11.2", "13.4", "13.5", "13.6", "13.7", "13.8", "13.9", "14.2", "16.2", "16.3", "16.4", "17.2", "18.2", "19.2", "21.2", "22.2"] }
   ]
 }
