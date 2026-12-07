@@ -247,6 +247,16 @@
         "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1795958226463
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796656267696
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796656674064
       }
     ],
     "13.2 Implement `GET /v1/traces` listing with filters and pagination": [
@@ -254,6 +264,16 @@
         "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1795958226537
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796656695269
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796657338157
       }
     ],
     "13.3 Implement `GET /v1/traces/{trace_id}` detail": [
@@ -261,6 +281,16 @@
         "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1795958226612
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796656268203
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796656674861
       }
     ],
     "14.1 Implement `backend/admin.py` commands": [
@@ -268,6 +298,16 @@
         "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1795958226730
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796656268468
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796656675269
       }
     ],
     "15. Checkpoint - backend API and provisioning": [
@@ -331,6 +371,16 @@
         "executionId": "5f26f648-7f01-4f0e-b9d3-0456f8f94f1a",
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1795958227684
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796656695880
+      },
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796657338428
       }
     ],
     "23.1 Implement the SDK demo script and project README": [
@@ -366,6 +416,27 @@
         "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
         "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
         "timestamp": 1796656229740
+      }
+    ],
+    "14. Implement the Admin CLI": [
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796656675389
+      }
+    ],
+    "13. Implement the query API: cursor, listing, filtering, and detail": [
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796657338501
+      }
+    ],
+    "22. Set up GitHub Actions CI": [
+      {
+        "executionId": "da891c10-cb0c-47b7-a409-e42396ee6576",
+        "chatSessionId": "sess_2e644c2e-6302-430a-a0c1-d751383debe1",
+        "timestamp": 1796657338676
       }
     ]
   }
